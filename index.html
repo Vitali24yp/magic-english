@@ -45,13 +45,14 @@
 			updateBannerVisibility();
 			}
 
+			var buildVersion = "?v=3";
 			var buildUrl = "Build";
-			var loaderUrl = buildUrl + "/MagicEnglish_BuildOne.loader.js";
+			var loaderUrl = buildUrl + "/MagicEnglish_BuildOne.loader.js" + buildVersion;
 			var config = {
 			arguments: [],
 			dataUrl: buildUrl + "/MagicEnglish_BuildOne.data.unityweb",
-			frameworkUrl: buildUrl + "/MagicEnglish_BuildOne.framework.js.unityweb",
-			codeUrl: buildUrl + "/MagicEnglish_BuildOne.wasm.unityweb",
+			frameworkUrl: buildUrl + "/MagicEnglish_BuildOne.framework.js.unityweb" + buildVersion,
+			codeUrl: buildUrl + "/MagicEnglish_BuildOne.wasm.unityweb" + buildVersion,
 			companyName: "MagicEnglish",
 			productName: "Magic English",
 			productVersion: "0.1.0",
@@ -76,7 +77,7 @@
 			const chunks = [];
 			for (let i = 0; i < partsCount; i++) {
           document.querySelector("#unity-progress-bar-full").style.width = (50 * (i / partsCount)) + "%";
-          const response = await fetch(baseUrl + ".part" + i);
+          const response = await fetch(baseUrl + ".part" + i + buildVersion);
           if (!response.ok) throw new Error("Не удалось загрузить часть данных: " + i);
           chunks.push(await response.arrayBuffer());
         }
